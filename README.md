@@ -1,6 +1,12 @@
 # 🖩 Aurora Calculator
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
 A browser-based calculator web application crafted with **HTML**, **CSS**, and **JavaScript**, organized into clean, modular files for structure, styling, and interactive calculation logic.
+
+🔗 **Live Demo:** [Aurora Calculator](https://fahad-hassan-joy.github.io/Aurora-Calculator/)
 
 ## ✨ Key Features
 
@@ -19,8 +25,8 @@ A browser-based calculator web application crafted with **HTML**, **CSS**, and *
 
 ## 🚀 Quick Start
 
-1. **Get the files:** Extract or clone the `calculator/` project folder onto your machine
-2. **Launch in browser:** Open `index.html` directly in any modern web browser, or serve the folder through a local web server during development
+1. **Try it online:** Open the [live demo link](https://fahad-hassan-joy.github.io/Aurora-Calculator/) in your browser
+2. **Run locally:** Download or clone the `calculator/` folder and open `index.html` directly in any modern browser
 
 ## 📂 Project Structure
 
