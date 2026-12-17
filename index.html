@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<i class="blob"></i><i class="blob"></i><i class="blob"></i>
+<main>
+  <nav>
+    <button data-tab="calc" class="on">Calculate</button>
+    <button data-tab="conv">Convert</button>
+    <button data-tab="hist">History</button>
+    <button id="theme" aria-label="Change color theme">🎨</button>
+  </nav>
+  <section id="calc">
+    <div class="screen"><div id="expr">0</div><output id="out" aria-live="polite"></output></div>
+    <div class="tools"><button id="deg">DEG</button><button id="sci">Scientific</button><button id="copy">Copy</button></div>
+    <div id="scikeys" class="keys"></div>
+    <div id="keys" class="keys"></div>
+  </section>
+  <section id="conv" hidden>
+    <select id="cat" aria-label="Category"></select>
+    <input id="val" type="number" value="1" aria-label="Value">
+    <select id="from" aria-label="From unit"></select>
+    <select id="to" aria-label="To unit"></select>
+    <output id="converted"></output>
+  </section>
+  <section id="hist" hidden><ul id="list"></ul><button id="wipe">Clear history</button></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
