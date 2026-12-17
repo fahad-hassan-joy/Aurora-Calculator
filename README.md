@@ -37,6 +37,26 @@ Aurora Calculator follows a lightweight, client-side **MVC-style separation** (S
    - **Input Handling:** Captures button clicks and updates the current input state.
    - **State & Expression Engine:** Validates inputs, builds expressions, and manages operations (e.g., clear, delete, operators, equals).
    - **Calculation & Display Update:** Evaluates the expression and reflects the result back to the display screen in real time.
+### 🔄 Data Flow
+
+```text
+User Action (Click)
+       │
+       ▼
+  index.html (UI)
+       │
+       ▼
+  script.js (Event Listener & Input Validation)
+       │
+       ▼
+  State / Calculation Engine
+       │
+       ▼
+  Display Screen Update (DOM)
+       │
+       ▼
+  style.css (Visual Feedback & Transitions)
+```
 ## 📂 Project Structure
 
 ```text
