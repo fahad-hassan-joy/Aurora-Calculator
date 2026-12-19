@@ -17,6 +17,7 @@ A browser-based calculator web application crafted with **HTML**, **CSS**, and *
 ## 📸 Screenshots
 
 ![Aurora Calculator Screenshot 1](<Screenshot of Aurora Calculator.png>)
+![Aurora Calculator Screenshot 2](<Screenshot of Aurora Calculator(2).png>)
 
 
 ## 🛠️ Tech Stack
