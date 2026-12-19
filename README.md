@@ -14,6 +14,10 @@ A browser-based calculator web application crafted with **HTML**, **CSS**, and *
 - **⚡ Interactive Calculation Logic:** Client-side calculation and state handling powered by `script.js` directly in the browser
 - **📦 Lightweight & Self-Contained:** Compact file footprint with no heavy external framework dependencies or complex build pipeline required
 - **🗂️ Organized Codebase:** Clear separation between markup (`index.html`), presentation (`style.css`), and behavior (`script.js`) for easy maintenance and extension
+## 📸 Screenshots
+
+![Aurora Calculator Screenshot 1](<Screenshot of Aurora Calculator.png>)
+
 
 ## 🛠️ Tech Stack
 
