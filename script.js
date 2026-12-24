@@ -71,3 +71,9 @@ const units={
  Speed:{'Metre/second':1,'Kilometre/hour':1/3.6,'Mile/hour':.44704,Knot:.514444},
  Time:{Second:1,Millisecond:.001,Minute:60,Hour:3600,Day:86400,Week:604800}
 };
+const options=(el,items)=>{el.replaceChildren(...items.map(x=>{let o=document.createElement('option');o.textContent=x;return o;}));};
+function convert(){let c=$('cat').value,f=$('from').value,to=$('to').value;if($('val').value==='')return $('converted').textContent='';let v=Number($('val').value);if(!Number.isFinite(v))return $('converted').textContent='Invalid value';if(c==='Temperature'){v=f==='Fahrenheit'?(v-32)*5/9:f==='Kelvin'?v-273.15:v;v=to==='Fahrenheit'?v*9/5+32:to==='Kelvin'?v+273.15:v;}else v=v*units[c][f]/units[c][to];$('converted').textContent=`${format(v)} ${to}`;}
+function fill(){let list=Object.keys(units[$('cat').value]);options($('from'),list);options($('to'),list);$('to').selectedIndex=Math.min(1,list.length-1);convert();}
+options($('cat'),Object.keys(units));$('cat').onchange=fill;$('val').oninput=$('from').onchange=$('to').onchange=convert;fill();
+$('swap').onclick=()=>{let f=$('from').value;$('from').value=$('to').value;$('to').value=f;convert();};
+$('copyConversion').onclick=async()=>{try{await navigator.clipboard.writeText($('converted').textContent);$('copyConversion').textContent='Copied!';setTimeout(()=>$('copyConversion').textContent='Copy conversion',1000);}catch{}};
