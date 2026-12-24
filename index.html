@@ -36,3 +36,17 @@
       <label class="check-label"><input id="grouping" type="checkbox" checked> Use thousands separators</label>
       <button id="clearMemory">Clear memory</button>
     </div>
+  </section>
+  <section id="conv" hidden>
+    <h2>Unit converter</h2><div class="converter-grid">
+      <label>Category<select id="cat"></select></label>
+      <label>Value<input id="val" type="number" step="any" value="1" inputmode="decimal"></label>
+      <label>From<select id="from"></select></label><button id="swap" aria-label="Swap units" title="Swap units">⇄</button>
+      <label>To<select id="to"></select></label>
+    </div><output id="converted"></output><button id="copyConversion" class="wide">Copy conversion</button>
+  </section>
+  <section id="hist" hidden><div class="history-head"><h2>Calculation history</h2><div><button id="exportHistory">Export</button><button id="wipe">Clear</button></div></div><ul id="list"></ul></section>
+  <footer><span>Works offline · Your data stays on this device</span><span>v2.0</span></footer>
+</main>
+<script src="script.js"></script>
+</body></html>
