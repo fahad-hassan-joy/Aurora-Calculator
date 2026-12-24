@@ -10,3 +10,9 @@ function tokenize(s){
   while(p<s.length){if(/\s/.test(s[p])){p++;continue;} re.lastIndex=p; const m=re.exec(s); if(!m) throw Error('Invalid character'); out.push(m[0]); p=re.lastIndex;}
   return out;
 }
+function evaluate(source){
+ const t=tokenize(source), fn={
+  sin:x=>Math.sin(rad(x)),cos:x=>Math.cos(rad(x)),tan:x=>Math.abs(Math.cos(rad(x)))<1e-12?NaN:Math.tan(rad(x)),
+  asin:x=>unrad(Math.asin(x)),acos:x=>unrad(Math.acos(x)),atan:x=>unrad(Math.atan(x)),
+  ln:Math.log,log:Math.log10,'√':Math.sqrt,'∛':Math.cbrt,abs:Math.abs, floor:Math.floor,ceil:Math.ceil
+ };
