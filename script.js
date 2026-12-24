@@ -61,3 +61,13 @@ function download(name,content,type){let a=document.createElement('a'),u=URL.cre
 const themes=[['#7c5cff','#ff4fa3','#2ee6d6','#0d0b26'],['#ff7a18','#ff2d6f','#ffd23f','#210a16'],['#00b894','#0984e3','#a3ff5c','#04141c'],['#4c8dff','#a78bfa','#67e8f9','#081426']];
 let theme=load('aurora-theme',0);function paint(){['a','b','c','bg'].forEach((n,i)=>document.documentElement.style.setProperty('--'+n,themes[theme][i]));}
 $('theme').onclick=()=>{theme=(theme+1)%themes.length;save('aurora-theme',theme);paint();};paint();
+const units={
+ Length:{Metre:1,Kilometre:1000,Centimetre:.01,Millimetre:.001,Mile:1609.344,Yard:.9144,Foot:.3048,Inch:.0254},
+ Weight:{Kilogram:1,Gram:.001,Milligram:.000001,Tonne:1000,Pound:.45359237,Ounce:.028349523125},
+ Area:{'Square metre':1,'Square kilometre':1e6,'Square centimetre':.0001,'Square foot':.09290304,Acre:4046.8564224,Hectare:10000},
+ Data:{Byte:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},
+ Temperature:{Celsius:1,Fahrenheit:1,Kelvin:1},
+ Volume:{Litre:1,Millilitre:.001,'Cubic metre':1000,Gallon:3.785411784,'US cup':.2365882365},
+ Speed:{'Metre/second':1,'Kilometre/hour':1/3.6,'Mile/hour':.44704,Knot:.514444},
+ Time:{Second:1,Millisecond:.001,Minute:60,Hour:3600,Day:86400,Week:604800}
+};
