@@ -16,3 +16,14 @@ function evaluate(source){
   asin:x=>unrad(Math.asin(x)),acos:x=>unrad(Math.acos(x)),atan:x=>unrad(Math.atan(x)),
   ln:Math.log,log:Math.log10,'√':Math.sqrt,'∛':Math.cbrt,abs:Math.abs, floor:Math.floor,ceil:Math.ceil
  };
+ let i=0; const eat=x=>t[i]===x?(i++,true):false, fail=()=>{throw Error('Check the expression');};
+ const rad=x=>degrees?x*Math.PI/180:x, unrad=x=>degrees?x*180/Math.PI:x;
+ const factorial=n=>{if(n<0||n>170||!Number.isInteger(n))fail();let r=1;for(let j=2;j<=n;j++)r*=j;return r;};
+ function sum(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('−')||eat('-'))v-=term();else return v;}}
+ function term(){let v=unary();for(;;){if(eat('×')||eat('*'))v*=unary();else if(eat('÷')||eat('/'))v/=unary();else if(eat('mod'))v%=unary();else if(t[i]&&(t[i] in fn||['(','π','e','Ans'].includes(t[i])))v*=unary();else return v;}}
+ function unary(){if(eat('−')||eat('-'))return -unary();if(eat('+'))return unary();return power();}
+ function power(){let v=postfix();if(eat('^'))v=v**unary();return v;}
+ function postfix(){let v=atom();for(;;){if(eat('!'))v=factorial(v);else if(eat('%'))v/=100;else return v;}}
+ function atom(){let x=t[i++];if(x==='('){let v=sum();if(!eat(')'))fail();return v;}if(x in fn){if(!eat('('))fail();let v=sum();if(!eat(')'))fail();return fn[x](v);}if(x==='π')return Math.PI;if(x==='e')return Math.E;if(x==='Ans')return ans;if(x==='Infinity')fail();if(x&&/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(x))return Number(x);fail();}
+ const v=sum();if(i<t.length)fail();if(!Number.isFinite(v))throw Error('Result is not defined');return v;
+}
