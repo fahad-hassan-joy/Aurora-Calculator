@@ -37,3 +37,17 @@ function press(k){
  else{if(done){expr=/^[+−×÷^!%]|^mod/.test(k)?'Ans':'';done=false;}expr+=k;}
  show();
 }
+function solve(){if(!expr)return;try{let v=evaluate(expr),r=format(v);history.unshift({e:expr.replaceAll('Ans',String(ans)),r,raw:v,time:new Date().toISOString()});history=history.slice(0,100);ans=v;done=true;save('aurora-history',history);$('expr').textContent=expr+' =';$('out').textContent=r;flash($('out'),'pop');}catch(e){$('out').textContent=e.message;flash(document.querySelector('.screen'),'shake');}}
+function addKey(box,label,value=label,cls=''){let b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;else if('÷×−+'.includes(label))b.className='op';if(label==='=')b.className='eq';b.addEventListener('click',()=>press(value));$(box).append(b);}
+['AC','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','Ans','0','.','='].forEach(k=>addKey('keys',k));
+[['sin','sin('],['cos','cos('],['tan','tan('],['(','('],[')',')'],['sin⁻¹','asin('],['cos⁻¹','acos('],['tan⁻¹','atan('],['x²','^2'],['xʸ','^'],['ln','ln('],['log','log('],['√','√('],['∛','∛('],['n!','!'],['π','π'],['e','e'],['mod','mod'],['abs','abs('],['floor','floor('],['ceil','ceil(']].forEach(([l,v])=>addKey('scikeys',l,v));
+function open(tab){['calc','conv','hist'].forEach(id=>$(id).hidden=id!==tab);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));if(tab==='hist')drawHistory();}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>open(b.dataset.tab));
+$('sci').onclick=()=>{$('scikeys').classList.toggle('open');$('sci').classList.toggle('on');$('sci').setAttribute('aria-expanded',$('scikeys').classList.contains('open'));};
+$('deg').onclick=()=>{degrees=!degrees;$('deg').textContent=degrees?'DEG':'RAD';$('angleLabel').textContent=degrees?'DEG':'RAD';if(!done)show();};
+$('copy').onclick=async()=>{let v=$('out').textContent;if(!v)return;try{await navigator.clipboard.writeText(v);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy',1000);}catch{$('copy').textContent='Unavailable';}};
+$('backspace').onclick=()=>press('⌫');$('sign').onclick=()=>{if(!expr)return;expr=`−(${expr})`;done=false;show();};
+function updateMemoryLabel(){$('memoryLabel').textContent=memory!==0?'M':' ';}updateMemoryLabel();
+document.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>{let op=b.dataset.memory;try{if(op==='MC')memory=0;else if(op==='MR'){expr+=String(memory);done=false;show();}else{let v=expr?evaluate(expr):ans;if(op==='MS')memory=v;if(op==='M+')memory+=v;if(op==='M-')memory-=v;}save('aurora-memory',memory);updateMemoryLabel();}catch{$('out').textContent='Enter a valid value first';}});
+$('clearMemory').onclick=()=>{memory=0;save('aurora-memory',0);updateMemoryLabel();};
+$('settingsToggle').onclick=()=>$('settings').hidden=!$('settings').hidden;
