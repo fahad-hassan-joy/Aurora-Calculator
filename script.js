@@ -27,3 +27,13 @@ function evaluate(source){
  function atom(){let x=t[i++];if(x==='('){let v=sum();if(!eat(')'))fail();return v;}if(x in fn){if(!eat('('))fail();let v=sum();if(!eat(')'))fail();return fn[x](v);}if(x==='π')return Math.PI;if(x==='e')return Math.E;if(x==='Ans')return ans;if(x==='Infinity')fail();if(x&&/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(x))return Number(x);fail();}
  const v=sum();if(i<t.length)fail();if(!Number.isFinite(v))throw Error('Result is not defined');return v;
 }
+function format(v){if(!Number.isFinite(v))return 'Error';let n=Number(v.toPrecision(precision));return grouping?n.toLocaleString(undefined,{maximumSignificantDigits:precision}):String(n);}
+function show(){ $('expr').textContent=expr||'0';try{$('out').textContent=expr?format(evaluate(expr)):'';}catch{$('out').textContent='';}}
+function flash(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function press(k){
+ if(k==='AC'){expr='';done=false;}
+ else if(k==='⌫'){expr=expr.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|floor\(|ceil\(|√\(|∛\(|Ans|mod|.)$/,'');done=false;}
+ else if(k==='=')return solve();
+ else{if(done){expr=/^[+−×÷^!%]|^mod/.test(k)?'Ans':'';done=false;}expr+=k;}
+ show();
+}
