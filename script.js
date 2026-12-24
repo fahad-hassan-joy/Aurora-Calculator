@@ -77,3 +77,7 @@ function fill(){let list=Object.keys(units[$('cat').value]);options($('from'),li
 options($('cat'),Object.keys(units));$('cat').onchange=fill;$('val').oninput=$('from').onchange=$('to').onchange=convert;fill();
 $('swap').onclick=()=>{let f=$('from').value;$('from').value=$('to').value;$('to').value=f;convert();};
 $('copyConversion').onclick=async()=>{try{await navigator.clipboard.writeText($('converted').textContent);$('copyConversion').textContent='Copied!';setTimeout(()=>$('copyConversion').textContent='Copy conversion',1000);}catch{}};
+// Register the optional offline app shell when hosted on HTTPS or localhost.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
