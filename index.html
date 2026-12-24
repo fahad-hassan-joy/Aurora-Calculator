@@ -14,3 +14,25 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<i class="blob"></i><i class="blob"></i><i class="blob"></i>
+<main>
+  <header class="brand"><div><span class="brand-mark">✦</span><div><strong>AURORA</strong><small>CALCULATOR</small></div></div><button id="theme" aria-label="Change color theme" title="Change theme">🎨</button></header>
+  <nav aria-label="Main navigation">
+    <button data-tab="calc" class="on">Calculate</button><button data-tab="conv">Convert</button><button data-tab="hist">History</button>
+  </nav>
+  <section id="calc">
+    <div class="screen">
+      <div class="screen-top"><span id="angleLabel">DEG</span><span id="memoryLabel"></span></div>
+      <div id="expr" aria-label="Expression">0</div><output id="out" aria-live="polite"></output>
+    </div>
+    <div class="tools">
+      <button id="deg" title="Switch degrees/radians">DEG</button><button id="sci" aria-expanded="false">Scientific</button><button id="copy">Copy</button>
+    </div>
+    <div class="memory-tools"><button data-memory="MC">MC</button><button data-memory="MR">MR</button><button data-memory="M+">M+</button><button data-memory="M-">M−</button><button data-memory="MS">MS</button></div>
+    <div id="scikeys" class="keys"></div><div id="keys" class="keys"></div>
+    <div class="utility-row"><button id="sign">±</button><button id="backspace">⌫ Backspace</button><button id="settingsToggle">⚙ Settings</button></div>
+    <div id="settings" hidden>
+      <label for="precision">Result precision</label><select id="precision"><option value="6">6 digits</option><option value="10">10 digits</option><option value="12" selected>12 digits</option><option value="15">15 digits</option></select>
+      <label class="check-label"><input id="grouping" type="checkbox" checked> Use thousands separators</label>
+      <button id="clearMemory">Clear memory</button>
+    </div>
